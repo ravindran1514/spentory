@@ -5,7 +5,7 @@ window.SPENTORY = {
   // The Apps Script web app address that writes to your Google Sheet. Until it is set, the site asks nobody for an email.
   collectUrl: "https://script.google.com/macros/s/AKfycbxpg5xRHGf-AjfY9Z5ZC6NGoEUVQJIs20IzIopAXY-fjl3cqewy-eFkJyUrmBcwZmIm/exec",
   // Set to true after you press "Publish app" in Google Cloud > Audience. Before that, only your test users can connect Drive.
-  driveReady: false,
+  driveReady: true,
   // Shown on the privacy page, for people who want their email removed.
   contactEmail: "",
 };
