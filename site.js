@@ -117,7 +117,13 @@ document.querySelectorAll("[data-look]").forEach((b) => b.onclick = () => { docu
 const send = (o) => C.collectUrl ? fetch(C.collectUrl, { method: "POST", body: JSON.stringify(o), keepalive: true }).then((r) => r.json()) : Promise.resolve({});
 if (C.collectUrl) { let seen = false; try { seen = sessionStorage.getItem("counted"); sessionStorage.setItem("counted", 1); } catch {} if (!seen) send({ event: "visit" }).catch(() => {}); }
 const good = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) && e.length < 200;
-const save = async (o) => { const r = await send(o); if (r.email) keep.set("email", r.email); return r; };
+const save = async (o) => {
+  let r = await send(o);
+  // If the sheet cannot check the Google sign-in, keep the address as an ordinary, unchecked one.
+  if (!r.email && o.credential) { const p = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(o.credential.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)))); if (good(p.email || "")) r = await send({ event: "signup", email: p.email }); }
+  if (r.email) keep.set("email", r.email);
+  return r;
+};
 const fetchApk = () => { const a = Object.assign(document.createElement("a"), { href: "spentory.apk", download: "spentory.apk" }); document.body.append(a); a.click(); a.remove(); };
 const dlg = $("get"), show = (done) => { $("gf").hidden = done; $("done").hidden = !done; if (!dlg.open) dlg.showModal(); };
 const download = (o) => { fetchApk(); show(true); save({ ...o, event: "download" }).catch(() => {}); };
@@ -126,23 +132,32 @@ dlg.querySelectorAll(".x").forEach((x) => x.onclick = () => dlg.close());
 dlg.onclick = (e) => { if (e.target === dlg) dlg.close(); };
 $("gf").onsubmit = (e) => { e.preventDefault(); const v = $("email").value.trim().toLowerCase(); if (!good(v)) { document.querySelector(".err").textContent = "Enter a full email, like name@gmail.com."; $("email").focus(); return; } keep.set("email", v); download({ email: v }); };
 
-/* The pop-up on arrival: Google's own if a client ID is set, otherwise a small email card */
+/* The pop-up on arrival: Google's own. Where Google shows nothing, a small card with its button and an email box. */
+const thanks = (el) => { el.innerHTML = "<b>Thank you</b><p>We will write only when there is something new.</p>"; setTimeout(() => el.remove(), 3000); };
 const card = () => {
+  if ($("card") || dlg.open || keep.get("asked") || keep.get("email")) return;
   const el = Object.assign(document.createElement("form"), { className: "card", id: "card", noValidate: true });
   el.innerHTML = '<button type="button" class="x" aria-label="Close">×</button><b>Hear about new versions</b><p>Leave your email and we will tell you when Spentory is updated. <a href="privacy.html">Privacy</a></p><input type="email" aria-label="Email" autocomplete="email" placeholder="you@example.com"><p class="err" role="alert"></p><button class="btn wide">Continue</button>';
   el.querySelector(".x").onclick = () => { keep.set("asked", 1); el.remove(); };
-  el.onsubmit = async (e) => { e.preventDefault(); const v = el.querySelector("input").value.trim().toLowerCase(), m = el.querySelector(".err"); if (!good(v)) return m.textContent = "Enter a full email, like name@gmail.com."; try { const r = await save({ event: "signup", email: v }); if (!r.email) throw 0; el.innerHTML = "<b>Thank you</b><p>We will write only when there is something new.</p>"; setTimeout(() => el.remove(), 3000); } catch { m.textContent = "Not saved. Check your connection and try again."; } };
+  el.onsubmit = async (e) => { e.preventDefault(); const v = el.querySelector("input").value.trim().toLowerCase(), m = el.querySelector(".err"); if (!good(v)) return m.textContent = "Enter a full email, like name@gmail.com."; try { const r = await save({ event: "signup", email: v }); if (!r.email) throw 0; thanks(el); } catch { m.textContent = "Not saved. Check your connection and try again."; } };
   document.body.append(el);
+  if (window.google?.accounts) { const g = document.createElement("div"); g.className = "gsi"; el.querySelector("input").before(g); google.accounts.id.renderButton(g, { theme: "outline", size: "large", width: Math.min(316, innerWidth - 84), text: "continue_with" }); }
 };
 if (C.collectUrl && !keep.get("email")) {
   if (C.googleClientId) {
     const s = Object.assign(document.createElement("script"), { src: "https://accounts.google.com/gsi/client", async: true });
     s.onload = () => {
-      google.accounts.id.initialize({ client_id: C.googleClientId, callback: ({ credential }) => { if (dlg.open && !$("gf").hidden) download({ credential }); else save({ event: "signup", credential }).catch(() => {}); } });
+      google.accounts.id.initialize({ client_id: C.googleClientId, callback: ({ credential }) => {
+        if (dlg.open && !$("gf").hidden) return download({ credential });
+        const el = $("card"); if (el) thanks(el);
+        save({ event: "signup", credential }).catch(() => {});
+      } });
       google.accounts.id.renderButton($("gbtn"), { theme: "outline", size: "large", width: Math.min(360, innerWidth - 96), text: "continue_with" });
-      google.accounts.id.prompt();
+      // Closing Google's pop-up is a "no", so the card stays away then.
+      google.accounts.id.prompt((m) => { if (m.isDismissedMoment?.()) keep.set("asked", 1); else if (m.isSkippedMoment?.()) setTimeout(card, 3000); });
     };
+    s.onerror = () => setTimeout(card, 6000);
     document.head.append(s);
-  } else if (!keep.get("asked")) setTimeout(() => { if (!dlg.open) card(); }, 6000);
+  } else setTimeout(card, 6000);
 }
 }
