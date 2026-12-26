@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Spentory demo</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="../icon.svg"><link rel="stylesheet" href="app.css?v=202612270457"><style>*{scrollbar-width:none}::-webkit-scrollbar{display:none}</style></head>
-<body><div id="root"></div><script src="sample.js?v=202612270457"></script><script>
+<html lang="en"><head><meta charset="utf-8"><title>Spentory demo</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="../icon.svg"><link rel="stylesheet" href="app.css?v=202612270520"><style>*{scrollbar-width:none}::-webkit-scrollbar{display:none}</style></head>
+<body><div id="root"></div><script src="sample.js?v=202612270520"></script><script>
 // Fresh sample records once a day. The demo has its own storage, apart from anything else.
 const d=new Date,today=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 try{if(localStorage.getItem("spentory-demo-day")!==today||!localStorage.getItem("spentory")){localStorage.setItem("spentory",JSON.stringify(spentorySample(today)));localStorage.setItem("spentory-demo-day",today)}}catch{}
-</script><script src="app.js?v=202612270457"></script></body></html>
+</script><script src="app.js?v=202612270520"></script></body></html>

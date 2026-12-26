@@ -26,7 +26,7 @@ const GROUPS = [
   ["Labels and categories", "Open it", ["More", "Labels"], [
     ["Labels in your colours", "Choose from 16 colours and 69 icons for a trip, a person or your bike."],
     ["Rename and merge", "Give a label a new name and every old record follows. Use a name that exists and the two become one."],
-    ["48 categories to begin", "Food, vehicle, home, health, loans and more, already sorted into groups."],
+    ["48 categories to begin", "Food, vehicle, home, bills, loans and more, already sorted into groups."],
     ["Your own categories", "Add new ones, or change the name, colour and icon of the ones that are there."]]],
   ["Bills, budgets and goals", "Open it", ["More", "Monthly bills"], [
     ["Bills to pay", "EMI, rent, recharge. Unpaid ones show on Home with the due day. Tap to mark one paid and the expense is recorded."],
