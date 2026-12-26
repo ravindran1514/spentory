@@ -105,7 +105,7 @@ const once = new IntersectionObserver((es) => es.forEach((e) => {
   once.unobserve(e.target); e.target.classList.add("seen");
   if (!still) e.target.querySelectorAll("[data-count]").forEach((n) => { const to = +n.dataset.count, t0 = performance.now(), f = (t) => { const p = Math.min(1, (t - t0) / 900); n.textContent = Math.round(to * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
 }), { threshold: .4 });
-document.querySelectorAll(".facts,.move").forEach((s) => once.observe(s));
+document.querySelectorAll(".tile,.move").forEach((s) => once.observe(s));
 
 // The founder's photo opens once it is well in view.
 const portrait = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { portrait.disconnect(); $("founder").classList.add("seen"); } }, { threshold: .45 });
