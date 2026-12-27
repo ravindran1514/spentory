@@ -13,6 +13,11 @@ const GROUPS = [
     ["Save, add next", "Several bills in your hand? Save one and go straight to the next."],
     ["Paid by", "UPI, cash, card or bank, so you can see later how you paid."],
     ["Duplicate and undo", "Copy an old entry to today. Deleted the wrong one? Undo brings it back."]]],
+  ["Home screen widget", "Open it", ["More", "Home screen widget"], [
+    ["Today at a glance", "Today's spending, this month and what is left of your budget, on the home screen. Two sizes."],
+    ["Your usual spends, one tap away", "Petrol, lunch, coffee: the three you note most often. Tap one and the form is filled in. You only press Save."],
+    ["Press and hold the icon", "Add a spend, add income or open Reports straight from the app icon."],
+    ["Private when you want", "Hide the amounts on the widget alone. The buttons still work."]]],
   ["Find any record", "Open it", ["Records"], [
     ["Search", "Type a note, a label, a category or an amount."],
     ["Filters that work together", "Label, category, type, account and paid by. Choose many at once, then remove any one from the row above the list."],
@@ -38,6 +43,7 @@ const GROUPS = [
     ["Credit cards", "Enter the limit to see how much is still available to spend."],
     ["Loans, your way", "Count a loan as income and spending, or show loans apart so they do not hide what you really spent."]]],
   ["Make it yours", "Open it", ["More", "Appearance"], [
+    ["A quick hello", "The logo draws itself and opens into your records, in about two seconds. From the widget you go straight to the form."],
     ["Six colours, light and dark", "Ocean, Lagoon, Emerald, Sunset, Berry and Graphite. Dark mode can follow your phone."],
     ["Three text sizes", "Small, normal or large, on every screen."],
     ["Hide amounts", "Tap the eye on Home and every amount is blurred. Good for a bus or an office."]]],
