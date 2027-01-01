@@ -13,7 +13,7 @@ const GROUPS = [
     ["Save, add next", "Several bills in your hand? Save one and go straight to the next."],
     ["Paid by", "UPI, cash, card or bank, so you can see later how you paid."],
     ["Duplicate and undo", "Copy an old entry to today. Deleted the wrong one? Undo brings it back."]]],
-  ["Home screen widget", "Open it", ["More", "Home screen widget"], [
+  ["Home screen widget", "Open it", ["More", "Widget"], [
     ["Today at a glance", "Today's spending, this month and what is left of your budget, on the home screen. Two sizes."],
     ["Your usual spends, one tap away", "Petrol, lunch, coffee: the three you note most often. Tap one and the form is filled in. You only press Save."],
     ["Press and hold the icon", "Add a spend, add income or open Reports straight from the app icon."],
